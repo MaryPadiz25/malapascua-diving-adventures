@@ -50,6 +50,7 @@
         <textarea id="message" name="message" rows="4"></textarea>
         <p class="hint" id="msgHint"></p>
 
+        <p class="hint">Don’t have a Wise account? No problem. Just send your booking and we will arrange the payment with you when we send your booking confirmation.</p>
         <div class="err" id="err" role="alert" hidden></div>
         <button class="btn" type="submit" id="submitBtn">Continue to payment</button>
       </form>
@@ -64,6 +65,10 @@
         <a class="btn" id="wiseBtn" target="_blank" rel="noopener noreferrer">Pay on Wise</a>
         <p class="hint">Wise opens in a new tab. When your payment is sent, come back here and tap the button below.</p>
         <button class="btn alt" type="button" id="paidBtn">I’ve sent my payment</button>
+        <div class="sd-note" style="margin-top:22px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.07)">
+          <strong>Don’t have Wise?</strong> Just tap the button below. Your inquiry will be sent, and we will arrange the payment with you when we send your booking confirmation.
+        </div>
+        <button class="btn alt" type="button" id="noWiseBtn">I don’t have Wise, send my inquiry</button>
       </div>
     </section>
 
@@ -72,6 +77,7 @@
       <h1>Thank you for booking!</h1>
       <div class="bk-card">
         <p>We will be in contact within 24 hours to confirm your booking.</p>
+        <p id="noWiseMsg" hidden>We will arrange the payment with you when we send your booking confirmation.</p>
         <p class="hint">Questions? Message us on <a href="https://wa.me/639916436458" rel="noopener noreferrer">WhatsApp +63 991 643 6458</a>.</p>
         <a class="btn" href="/">Back to the homepage</a>
       </div>
@@ -183,6 +189,7 @@
         });
     });
     $('paidBtn').addEventListener('click', function () { show('step3'); });
+    $('noWiseBtn').addEventListener('click', function () { $('noWiseMsg').hidden = false; show('step3'); });
     show('step1');
   })();
   </script>
