@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Book Your Malapascua Adventure | Malapascua Diving Adventures</title>
+  <meta name="description" content="Reserve your Malapascua dive, tour, transfer or beauty service. Pick your date and pay the reservation securely via Wise.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://malapascuadivingadventures.com/booking.html">
+  <link rel="icon" type="image/png" href="MDA.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="services.css">
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:'Inter',system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,rgba(20,50,80,.8),rgba(10,35,60,.9)),url('background.jpg') center/cover fixed #0a2540}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(16px,4vw,40px);background:linear-gradient(120deg,rgba(28,95,146,.95),rgba(79,170,239,.9))}
+    .top a{color:#fff;text-decoration:none;font-weight:600}
+    .top img{width:44px;height:44px;border-radius:8px;vertical-align:middle;margin-right:10px}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <a href="/"><img src="MDA.png" alt="Malapascua Diving Adventures logo" width="44" height="44">Malapascua Diving Adventures</a>
+    <a href="/#services">← All services</a>
+  </div>
+
+  <main class="bk" id="bk">
+    <noscript><div class="bk-card">Booking needs JavaScript. Please message us on <a href="https://wa.me/639916436458">WhatsApp</a> to reserve.</div></noscript>
+
+    <!-- Step 1: details -->
+    <section id="step1" hidden>
+      <h1 id="bkTitle">Book your adventure</h1>
+      <div class="bk-card" id="summary"></div>
+      <div class="bk-card" id="rules"></div>
+
+      <form class="bk-card" id="bookForm" novalidate>
+        <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+        <div id="dynamic"></div>
+
+        <h2 style="font-size:1.3rem;margin-top:26px">Your details</h2>
+        <label for="name">Full name *</label>
+        <input id="name" name="name" required autocomplete="name">
+        <div class="row">
+          <div><label for="email">Email *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+          <div><label for="phone">WhatsApp number (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+63 or international"></div>
+        </div>
+        <label for="message" id="msgLabel">Message note</label>
+        <textarea id="message" name="message" rows="4"></textarea>
+        <p class="hint" id="msgHint"></p>
+
+        <div class="err" id="err" role="alert" hidden></div>
+        <button class="btn" type="submit" id="submitBtn">Continue to payment</button>
+      </form>
+    </section>
+
+    <!-- Step 2: payment -->
+    <section id="step2" hidden>
+      <h1>Pay to reserve</h1>
+      <div class="bk-card">
+        <p>Your details were sent. Now pay <strong id="dueNow"></strong> to our Wise account to reserve your booking.</p>
+        <p class="hint" id="payRule"></p>
+        <a class="btn" id="wiseBtn" target="_blank" rel="noopener noreferrer">Pay on Wise</a>
+        <p class="hint">Wise opens in a new tab. When your payment is sent, come back here and tap the button below.</p>
+        <button class="btn alt" type="button" id="paidBtn">I’ve sent my payment</button>
+      </div>
+    </section>
+
+    <!-- Step 3: thank you -->
+    <section id="step3" hidden>
+      <h1>Thank you for booking!</h1>
+      <div class="bk-card">
+        <p>We will be in contact within 24 hours to confirm your booking.</p>
+        <p class="hint">Questions? Message us on <a href="https://wa.me/639916436458" rel="noopener noreferrer">WhatsApp +63 991 643 6458</a>.</p>
+        <a class="btn" href="/">Back to the homepage</a>
+      </div>
+    </section>
+
+    <section id="notfound" hidden>
+      <h1>Choose a service first</h1>
+      <div class="bk-card"><p>We couldn’t tell which service you want to book.</p><a class="btn" href="/#services">See all services</a></div>
+    </section>
+  </main>
+
+  <script src="services.js"></script>
+  <script>
+  (function () {
+    var M = window.MDA, S = M.S, peso = M.peso;
+    var key = new URLSearchParams(location.search).get('s');
+    var svc = S[key];
+    var $ = function (id) { return document.getElementById(id); };
+    var show = function (id) { ['step1', 'step2', 'step3', 'notfound'].forEach(function (s) { $(s).hidden = s !== id; }); window.scrollTo(0, 0); };
+    if (!svc) { show('notfound'); return; }
+    document.title = svc.title + ' — Book | Malapascua Diving Adventures';
+
+    var LEVELS = ['No certification yet', 'Scuba Diver / Discover Scuba', 'Open Water', 'Advanced Open Water / Advanced Adventurer', 'Rescue Diver or higher', 'Divemaster or Instructor'];
+    var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    var minDate = today.toISOString().slice(0, 10);
+    var field = function (id, label, html, hint) { return '<label for="' + id + '">' + label + '</label>' + html + (hint ? '<p class="hint">' + hint + '</p>' : ''); };
+    var input = function (id, type, extra) { return '<input id="' + id + '" name="' + id + '" type="' + type + '" ' + (extra || '') + '>'; };
+    var select = function (id, opts, ph) { return '<select id="' + id + '" name="' + id + '" required><option value="">' + (ph || 'Select…') + '</option>' + opts.map(function (o) { return '<option>' + o + '</option>'; }).join('') + '</select>'; };
+
+    var html = '', rules = '', hint = 'Anything else we should know?';
+    var kind = svc.kind;
+    if (kind === 'dive') {
+      html += field('date', 'Date you wish to dive *', input('date', 'date', 'required min="' + minDate + '"'));
+      html += '<div class="row"><div>' + field('level', 'Dive certification level *', select('level', LEVELS)) + '</div><div>' + field('lastdive', 'Date of your last dive *', input('lastdive', 'date', 'required max="' + minDate + '"'), 'Approximate is fine.') + '</div></div>';
+      html += field('qty', 'Number of divers *', input('qty', 'number', 'min="1" max="20" value="1" required'));
+      hint = 'Want more dives? Write how many dives you would like to reserve and we will contact you to confirm.';
+      if (svc.thresher) rules += '<p><strong>Thresher shark requirement:</strong> ' + M.THRESHER_RULE + '</p>';
+    } else if (kind === 'course') {
+      html += field('course', 'Which SSI course? *', select('course', svc.courses.map(function (c) { return c[0] + ' — ' + peso(c[1]); }), 'Select your SSI course'), 'All courses are SSI. When doing a course, please specify which one.');
+      html += field('date', 'Date you wish to start *', input('date', 'date', 'required min="' + minDate + '"'));
+      html += '<div class="row"><div>' + field('level', 'Current certification level *', select('level', LEVELS)) + '</div><div>' + field('lastdive', 'Date of last dive (if any)', input('lastdive', 'date', 'max="' + minDate + '"')) + '</div></div>';
+      hint = 'All courses are SSI. When doing a course, please specify which one.';
+    } else if (kind === 'tour') {
+      html += field('date', 'Date you wish to go *', input('date', 'date', 'required min="' + minDate + '"'));
+      html += field('qty', 'Number of people *', input('qty', 'number', 'min="1" max="30" value="' + (svc.baseMax || 1) + '" required'));
+      hint = 'Need mask &amp; fins (₱300 rental)? Tell us here. Marine fee (₱50 or ₱100) is paid on the day.';
+    } else if (kind === 'transfer') {
+      html += '<div class="row"><div>' + field('date', 'Date of transfer *', input('date', 'date', 'required min="' + minDate + '"')) + '</div><div>' + field('time', 'Pick-up time', input('time', 'time')) + '</div></div>';
+      html += field('qty', 'Number of passengers *', input('qty', 'number', 'min="1" max="10" value="1" required'));
+      hint = 'Pick-up and drop-off location, flight or ferry time, and direction (Cebu City to Maya or Maya to Cebu City).';
+    } else if (kind === 'beauty') {
+      html += '<div class="row"><div>' + field('date', 'Preferred date *', input('date', 'date', 'required min="' + minDate + '"')) + '</div><div>' + field('time', 'Preferred time *', input('time', 'time', 'required')) + '</div></div>';
+      html += field('service', 'Which service? *', select('service', svc.services, 'Select a service'));
+      hint = 'Tell us the details (for example nail set or design).';
+    }
+    $('dynamic').innerHTML = html;
+    $('msgHint').innerHTML = hint;
+    $('bkTitle').textContent = svc.title;
+
+    // Pricing
+    function totalPrice() {
+      var q = parseInt(($('qty') || {}).value, 10) || 1;
+      if (kind === 'dive') return svc.price * q;
+      if (kind === 'tour') return svc.perPax ? svc.price * q : svc.base + Math.max(0, q - svc.baseMax) * svc.extra;
+      if (kind === 'transfer') return svc.price;
+      if (kind === 'course') { var v = $('course').value, f = svc.courses.filter(function (c) { return v.indexOf(c[0]) === 0; })[0]; return f ? f[1] : null; }
+      return null;
+    }
+    function dueNow() { var t = totalPrice(); return svc.reserve === 'full' ? t : svc.reserve; }
+    function renderSummary() {
+      var t = totalPrice(), due = dueNow(), h = '<div class="sum"><span>Service</span><strong>' + svc.title + '</strong></div>';
+      h += '<div class="sum"><span>Total</span><strong>' + (t ? peso(t) : 'Quoted when we confirm') + '</strong></div>';
+      if (svc.reserve === 'full') h += '<div class="sum total"><span>Pay now to reserve</span><strong>' + (due ? peso(due) : '') + '</strong></div>';
+      else { h += '<div class="sum total"><span>Reservation fee, pay now</span><strong>' + peso(svc.reserve) + '</strong></div>';
+        if (t) h += '<div class="sum"><span>Balance on the day</span><strong>' + peso(Math.max(0, t - svc.reserve)) + '</strong></div>'; }
+      $('summary').innerHTML = h;
+    }
+    var policy = svc.reserve === 'full'
+      ? 'The amount listed for this service is collected right away to reserve the booking. Cancel at least 72 hours before and you will be refunded. No refund if you cancel less than 72 hours before the booking.'
+      : M.RESERVE_NOTE;
+    rules += '<p>' + policy + '</p>';
+    if (kind === 'dive') rules += '<p>Included: ' + M.INC.join(', ') + '. Not included: ' + M.EXC.join(', ') + '.</p>';
+    $('rules').innerHTML = rules;
+    $('payRule').textContent = policy;
+    renderSummary();
+    $('bookForm').addEventListener('input', renderSummary);
+
+    // Submit
+    var sent = false;
+    $('bookForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = $('bookForm'), err = $('err'); err.hidden = true;
+      if (!f.checkValidity()) { f.reportValidity(); return; }
+      if ($('botcheck').checked) return;
+      var data = { access_key: '31719e02-64d3-4156-af9f-463e05262759', subject: 'New booking request: ' + svc.title, from_name: 'Malapascua Diving Adventures website', service: svc.title };
+      new FormData(f).forEach(function (v, k) { if (k !== 'botcheck') data[k] = v; });
+      var t = totalPrice(); data.total_price = t ? peso(t) : 'to be quoted'; data.pay_now_to_wise = dueNow() ? peso(dueNow()) : '';
+      var b = $('submitBtn'); b.disabled = true; b.textContent = 'Sending…';
+      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j.success) throw new Error(j.message || 'failed');
+          $('dueNow').textContent = dueNow() ? peso(dueNow()) : 'the amount we quote you';
+          $('wiseBtn').href = M.WISE; show('step2');
+        })
+        .catch(function () {
+          err.innerHTML = 'Sorry, we could not send your details. Please try again, or message us on <a href="https://wa.me/639916436458">WhatsApp</a>.'; err.hidden = false;
+          b.disabled = false; b.textContent = 'Continue to payment';
+        });
+    });
+    $('paidBtn').addEventListener('click', function () { show('step3'); });
+    show('step1');
+  })();
+  </script>
+</body>
+</html>
