@@ -161,7 +161,7 @@
     "@type": "Service",
     "name": "Thresher Shark Scuba Diving — Malapascua Island",
     "provider": {"@id": "https://malapascuadivingadventures.com/#business"},
-    "description": "Certified SSI & PADI scuba diving with thresher sharks at Kimud Shoal, Malapascua Island. Suitable for Open Water+ certified divers. Equipment, marine fees, and guide included.",
+    "description": "Certified SSI & PADI scuba diving with thresher sharks at Kimud Shoal, Malapascua Island. Open to Advanced-certified divers; Open Water divers can join with a private guide or a prior deep dive. Equipment, guide, lunch, coffee and fees included.",
     "areaServed": {
       "@type": "Place",
       "name": "Malapascua Island, Cebu, Philippines"
@@ -174,7 +174,7 @@
         "@type": "PriceSpecification",
         "price": "6000",
         "priceCurrency": "PHP",
-        "description": "Starting price per diver including equipment & marine fees"
+        "description": "SSI 3-dive package from PHP 6,000; PADI 3-dive package PHP 6,300; includes equipment, guide, light lunch, coffee, marine and environmental fees"
       },
       "availability": "https://schema.org/InStock",
       "url": "https://malapascuadivingadventures.com/#services"
@@ -211,7 +211,7 @@
         "name": "What certification do I need for thresher shark diving?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Thresher shark dives at Kimud Shoal require at least an SSI or PADI Open Water certification. Since December 2025, Open Water divers must complete a buoyancy workshop before the dive. Advanced Open Water certified divers dive with a Divemaster. Complete beginners can start with our Discover Scuba program and work toward certification."
+          "text": "Thresher shark dives at Kimud Shoal are open to Advanced-certified divers. Open Water divers need a private guide for an additional PHP 1,500 or a deep dive the day before for PHP 3,000. Complete beginners can start with our Discover Scuba program and work toward certification."
         }
       },
       {
@@ -227,7 +227,7 @@
         "name": "How much does diving in Malapascua cost?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Scuba diving packages start from ₱6,000 per diver including equipment, guide, and marine fees. Snorkeling tours start from ₱1,500 and island hopping tours from ₱1,500. We offer competitive, transparent pricing with no hidden costs."
+          "text": "SSI 3-dive packages start from ₱6,000 and PADI 3-dive packages are ₱6,300, including equipment, guide, light lunch, coffee, fuel surcharge, marine and environmental fees (dive computer not included). Snorkeling tours start from ₱1,500 and Kalanggaman island hopping is ₱2,500 per person. We offer competitive, transparent pricing with no hidden costs."
         }
       },
       {
@@ -393,6 +393,7 @@
   
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="services.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -501,24 +502,53 @@
         <p class="services-intro">From thresher shark dives to island hopping and beauty services — everything you need for the perfect Malapascua experience, with honest local pricing and no tourist traps.</p>
 
         <div class="services-grid">
-          
-          <article class="service-card" itemscope itemtype="https://schema.org/Service">
+          <article class="service-card" data-card="padi" itemscope itemtype="https://schema.org/Service">
             <div class="service-image-wrap">
               <img src="diveshark.jpg" alt="Scuba diver encountering a thresher shark at Kimud Shoal, Malapascua Island Cebu Philippines" width="600" height="210" loading="eager" class="service-img">
-              <div class="service-price">From ₱6,000</div>
+              <div class="service-price">3 dives ₱6,300</div>
             </div>
-            <h3 itemprop="name">Scuba Diving in Malapascua</h3>
-            <p itemprop="description">World-famous thresher shark dives at Kimud Shoal at dawn, plus Gato Island, the Doña Marilyn wreck, Lighthouse Reef (mandarin fish!), and Chocolate Island macro diving. SSI &amp; PADI certified guide with all equipment, marine fees, and boat included.</p>
+            <h3 itemprop="name">PADI Scuba Diving in Malapascua</h3>
+            <p itemprop="description">Three-dive packages to Gato Island, the thresher sharks of Kimud Shoal, or the reefs around Malapascua Island. Equipment, dive guide, light lunch, coffee, fuel surcharge, marine fee and environmental fee included.</p>
             <ul class="service-features">
-              <li><span class="checkmark" aria-hidden="true">✓</span> Thresher Shark Dives at Kimud Shoal</li>
-              <li><span class="checkmark" aria-hidden="true">✓</span> SSI &amp; PADI Certified Guide</li>
-              <li><span class="checkmark" aria-hidden="true">✓</span> Equipment, Boat &amp; Marine Fees Included</li>
-              <li><span class="checkmark" aria-hidden="true">✓</span> Discover Scuba for Beginners</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> 3 Dives Gato Island</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> 3 Dives Thresher Shark</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> 3 Dives Around the Island</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> Add more dives anytime (₱2,100 each)</li>
             </ul>
+            <button type="button" class="svc-open" data-service="padi">View details &amp; book</button>
           </article>
 
-          
-          <article class="service-card" itemscope itemtype="https://schema.org/Service">
+          <article class="service-card" data-card="ssi" itemscope itemtype="https://schema.org/Service">
+            <div class="service-image-wrap">
+              <img src="DiveBuddy1.JPG" alt="Two scuba divers underwater at Malapascua Island dive site, Cebu Philippines" width="600" height="210" loading="lazy" class="service-img">
+              <div class="service-price">From ₱6,000</div>
+            </div>
+            <h3 itemprop="name">SSI Scuba Diving in Malapascua</h3>
+            <p itemprop="description">Choose a 3, 6 or 10-dive SSI package and pick your dive sites: Gato Island, thresher sharks, reefs around the island, or a sunset/night dive. Equipment, guide, lunch, coffee, fuel and park fees included.</p>
+            <ul class="service-features">
+              <li><span class="checkmark" aria-hidden="true">✓</span> 3 Dives — ₱6,000</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> 6 Dives — ₱11,300</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> 10 Dives — ₱17,500</li>
+            </ul>
+            <button type="button" class="svc-open" data-service="ssi">View details &amp; book</button>
+          </article>
+
+          <article class="service-card" data-card="course" itemscope itemtype="https://schema.org/Service">
+            <div class="service-image-wrap">
+              <img src="diver1.JPG" alt="Scuba diver hovering over coral reef at Malapascua Island Cebu Philippines" width="600" height="210" loading="lazy" class="service-img">
+              <div class="service-price">From ₱3,000</div>
+            </div>
+            <h3 itemprop="name">SSI Dive Courses &amp; Certification</h3>
+            <p itemprop="description">All courses are SSI. From your first try to Advanced Diver, with a certified instructor, course materials, equipment and your SSI certification card.</p>
+            <ul class="service-features">
+              <li><span class="checkmark" aria-hidden="true">✓</span> Try Scuba &amp; Scuba Refresher</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> Perfect Buoyancy Course</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> Open Water, Advanced Adventurer &amp; Rescue Diver</li>
+            </ul>
+            <button type="button" class="svc-open" data-service="course">Book a course</button>
+          </article>
+
+          <article class="service-card" data-card="snorkel" itemscope itemtype="https://schema.org/Service">
             <div class="service-image-wrap">
               <img src="snorkeling.jpg" alt="Snorkeler swimming above coral reef in crystal-clear Malapascua waters, Cebu Philippines" width="600" height="210" loading="lazy" class="service-img">
               <div class="service-price">From ₱1,500</div>
@@ -527,48 +557,62 @@
             <p itemprop="description">Explore Malapascua's stunning shallow reefs without a scuba tank. Visit Dakit-dakit, Baby Sharks Point, Shipwreck Reef (a WWII Japanese landing craft in 3–5m), Coral Garden, and North Beach. See baby blacktip reef sharks, sea turtles, and vibrant coral — ideal for families, non-divers, and first-timers wanting to experience Malapascua's underwater world.</p>
             <ul class="service-features">
               <li><span class="checkmark" aria-hidden="true">✓</span> 5 Snorkeling Sites</li>
-              <li><span class="checkmark" aria-hidden="true">✓</span> Mask, Fins &amp; Life Jacket Provided</li>
-              <li><span class="checkmark" aria-hidden="true">✓</span> Marine Fee Included</li>
-              <li><span class="checkmark" aria-hidden="true">✓</span> Family &amp; Beginner Friendly</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> Life Jacket Provided</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> Private tour, max 2 people (₱500 each extra)</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> Mask &amp; fins rental ₱300 · Marine fee ₱50–100 extra</li>
             </ul>
+            <button type="button" class="svc-open" data-service="snorkel">View details &amp; book</button>
           </article>
 
-          
-          <article class="service-card" itemscope itemtype="https://schema.org/Service">
+          <article class="service-card" data-card="hopping" itemscope itemtype="https://schema.org/Service">
             <div class="service-image-wrap">
               <img src="islandhopping.jpg" alt="Group of tourists on a bangka boat enjoying island hopping near Malapascua, Cebu Philippines" width="600" height="210" loading="lazy" class="service-img">
-              <div class="service-price">From ₱1,500</div>
+              <div class="service-price">₱2,500 / person</div>
             </div>
-            <h3 itemprop="name">Island Hopping &amp; Tours</h3>
-            <p itemprop="description">Discover the stunning islands and hidden lagoons surrounding Malapascua. Visit pristine white-sand beaches including a day trip to Kalanggaman Island — one of the most beautiful sandbars in the Philippines. Snorkel between stops, explore Gato Island, and enjoy a full day of tropical island adventure. Private boat options available. Airport transfers from Cebu City arranged on request.</p>
+            <h3 itemprop="name">Island Hopping — Kalanggaman Island</h3>
+            <p itemprop="description">Kalanggaman Island — one of the most beautiful sandbars in the Philippines. Snorkel between stops, explore Gato Island, and enjoy a full day of tropical island adventure.</p>
             <ul class="service-features">
-              <li><span class="checkmark" aria-hidden="true">✓</span> Kalanggaman Island Day Trip</li>
-              <li><span class="checkmark" aria-hidden="true">✓</span> Full-Day Island Tours</li>
-              <li><span class="checkmark" aria-hidden="true">✓</span> Private Boat Option Available</li>
-              <li><span class="checkmark" aria-hidden="true">✓</span> Airport Transfer from Cebu City</li>
-              <li><span class="checkmark" aria-hidden="true">✓</span> Custom Itineraries</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> Entrance Fee Included</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> Life Jacket Provided</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> Mask &amp; fins rental ₱300 · Marine fee ₱50–100 extra</li>
             </ul>
+            <button type="button" class="svc-open" data-service="hopping">View details &amp; book</button>
           </article>
 
-          
-          <article class="service-card" itemscope itemtype="https://schema.org/Service">
+          <article class="service-card" data-card="transfer" itemscope itemtype="https://schema.org/Service">
+            <div class="service-image-wrap">
+              <img src="group.jpg" alt="Private boat and van transfer to Malapascua Island from Maya Port and Cebu City" width="600" height="210" loading="lazy" class="service-img">
+              <div class="service-price">Boat from ₱2,500</div>
+            </div>
+            <h3 itemprop="name">Private Transfers</h3>
+            <p itemprop="description">Private boat to or from Malapascua, and private car or van between Cebu City and Maya Port. Moalboal transfers available on inquiry.</p>
+            <ul class="service-features">
+              <li><span class="checkmark" aria-hidden="true">✓</span> Boat — ₱2,500 (max 6) or ₱3,500 (max 10)</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> Car Cebu City ⇄ Maya — ₱4,000 (max 3)</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> Van Cebu City ⇄ Maya — ₱5,000 (max 10)</li>
+            </ul>
+            <button type="button" class="svc-open" data-service="transfer">View details &amp; book</button>
+          </article>
+
+          <article class="service-card" data-card="freycious" itemscope itemtype="https://schema.org/Service">
             <div class="service-image-wrap">
               <img src="nails.jpg" alt="Professional gel nail art and extensions beauty service in Malapascua Island, Cebu Philippines" width="600" height="210" loading="lazy" class="service-img">
-              <div class="service-price">Gel Mani from ₱350</div>
+              <div class="service-price">Nails from ₱400</div>
             </div>
-            <h3 itemprop="name">Nail &amp; Beauty Services — Freycious Care</h3>
-            <p itemprop="description">Treat yourself to professional gel manicures, gel pedicures, softgel extensions, and custom nail art while vacationing in Malapascua Island. The only professional nail salon on the island — perfect for a beach-ready look before your island adventures. Services by Freycious Care at island-friendly prices.</p>
+            <h3 itemprop="name">Freycious Care — Beauty &amp; Wellness Center</h3>
+            <p itemprop="description">Experience the magic. Reveal the glow! Nails, massage, hair rebonding and treatments, lashes and make up in a cozy garden-themed beauty and wellness center on Malapascua Island.</p>
             <ul class="service-features">
-              <li><span class="checkmark" aria-hidden="true">✓</span> Gel Manicure &amp; Pedicure</li>
-              <li><span class="checkmark" aria-hidden="true">✓</span> Softgel Extensions</li>
-              <li><span class="checkmark" aria-hidden="true">✓</span> Custom Nail Art &amp; Designs</li>
-              <li><span class="checkmark" aria-hidden="true">✓</span> Affordable Island Prices</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> Nails</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> Massage</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> Hair</li>
+              <li><span class="checkmark" aria-hidden="true">✓</span> Lashes &amp; Make up</li>
             </ul>
+            <button type="button" class="svc-open" data-service="freycious">View details &amp; book</button>
           </article>
         </div>
 
         <a href="https://wa.me/639916436458" class="cta-button" rel="noopener noreferrer">
-          📲 Inquire &amp; Book Now
+          📲 Questions? Chat on WhatsApp
         </a>
       </div>
     </section>
@@ -586,21 +630,36 @@
           <div class="pricing-card featured-pricing">
             <div class="pricing-card-header">
               <span class="pricing-emoji" aria-hidden="true">🤿</span>
-              <h3>Scuba Diving</h3>
-              <p class="pricing-subtitle">SSI &amp; PADI Certified · All Equipment Included</p>
+              <h3>PADI Scuba Diving</h3>
+              <p class="pricing-subtitle">3-Dive Packages · Choose Your Dive Site</p>
             </div>
             <ul class="pricing-list">
-              <li><span class="pricing-item-name">Thresher Shark Dive (Kimud Shoal)</span><span class="pricing-item-price">from ₱6,000</span></li>
-              <li><span class="pricing-item-name">Fun Dive (other sites)</span><span class="pricing-item-price">from ₱6,000</span></li>
-              <li><span class="pricing-item-name">Discover Scuba (beginners)</span><span class="pricing-item-price">₱3,000</span></li>
+              <li><span class="pricing-item-name">3 Dives Gato Island</span><span class="pricing-item-price">₱6,300</span></li>
+              <li><span class="pricing-item-name">3 Dives Thresher Shark</span><span class="pricing-item-price">₱6,300</span></li>
+              <li><span class="pricing-item-name">3 Dives Around the Island</span><span class="pricing-item-price">₱6,300</span></li>
+              <li><span class="pricing-item-name">Extra dives (10% off when you do more than 10)</span><span class="pricing-item-price">₱2,100 each</span></li>
             </ul>
-            <p class="pricing-includes">✓ BCD &amp; regulator &nbsp;·&nbsp; ✓ Wetsuit &nbsp;·&nbsp; ✓ Certified guide &nbsp;·&nbsp; ✓ Boat &nbsp;·&nbsp; ✓ Marine fees</p>
+            <p class="pricing-includes">✓ Equipment &nbsp;·&nbsp; ✓ Dive guide &nbsp;·&nbsp; ✓ Fuel surcharge &nbsp;·&nbsp; ✓ Light lunch &nbsp;·&nbsp; ✓ Coffee &nbsp;·&nbsp; ✓ Marine &amp; environmental fees &nbsp;·&nbsp; ✗ Dive computer</p>
+          </div>
+          <div class="pricing-card">
+            <div class="pricing-card-header">
+              <span class="pricing-emoji" aria-hidden="true">📦</span>
+              <h3>SSI Scuba Diving</h3>
+              <p class="pricing-subtitle">3, 6 and 10-Dive Packages</p>
+            </div>
+            <ul class="pricing-list">
+              <li><span class="pricing-item-name">3-Dive Package</span><span class="pricing-item-price">₱6,000</span></li>
+              <li><span class="pricing-item-name">6-Dive Package</span><span class="pricing-item-price">₱11,300</span></li>
+              <li><span class="pricing-item-name">10-Dive Package</span><span class="pricing-item-price">₱17,500</span></li>
+            </ul>
+            <p class="pricing-includes">✓ Equipment &nbsp;·&nbsp; ✓ Dive guide &nbsp;·&nbsp; ✓ Fuel surcharge &nbsp;·&nbsp; ✓ Light lunch &nbsp;·&nbsp; ✓ Coffee &nbsp;·&nbsp; ✓ Marine &amp; environmental fees &nbsp;·&nbsp; ✗ Dive computer</p>
           </div>
 
+          
           <div class="pricing-card">
             <div class="pricing-card-header">
               <span class="pricing-emoji" aria-hidden="true">🎓</span>
-              <h3>Dive Courses &amp; Certification</h3>
+              <h3>SSI Dive Courses &amp; Certification</h3>
               <p class="pricing-subtitle">From First Try to Advanced Diver</p>
             </div>
             <ul class="pricing-list">
@@ -611,63 +670,58 @@
               <li><span class="pricing-item-name">Advanced Adventurer (2–3 days)</span><span class="pricing-item-price">₱14,999</span></li>
               <li><span class="pricing-item-name">Rescue Diver Course</span><span class="pricing-item-price">₱30,000</span></li>
             </ul>
-            <p class="pricing-includes">✓ Certified instructor &nbsp;·&nbsp; ✓ Course materials &nbsp;·&nbsp; ✓ Equipment &nbsp;·&nbsp; ✓ Certification card</p>
+            <p class="pricing-includes">✓ Certified instructor &nbsp;·&nbsp; ✓ Course materials &nbsp;·&nbsp; ✓ Equipment &nbsp;·&nbsp; ✓ SSI certification card</p>
           </div>
-
-          <div class="pricing-card">
-            <div class="pricing-card-header">
-              <span class="pricing-emoji" aria-hidden="true">📦</span>
-              <h3>Multi-Dive Packages</h3>
-              <p class="pricing-subtitle">Best Value for Multiple Dives</p>
-            </div>
-            <ul class="pricing-list">
-              <li><span class="pricing-item-name">3-Dive Package</span><span class="pricing-item-price">₱5,999</span></li>
-              <li><span class="pricing-item-name">6-Dive Package</span><span class="pricing-item-price">₱11,299</span></li>
-              <li><span class="pricing-item-name">10-Dive Package</span><span class="pricing-item-price">₱17,499</span></li>
-            </ul>
-            <p class="pricing-includes">✓ Light breakfast &nbsp;·&nbsp; ✓ Towel &nbsp;·&nbsp; ✓ Coffee &amp; tea &nbsp;·&nbsp; ✓ Drinking water</p>
-          </div>
-
-          
           <div class="pricing-card">
             <div class="pricing-card-header">
               <span class="pricing-emoji" aria-hidden="true">🏝️</span>
-              <h3>Snorkeling &amp; Island Hopping</h3>
+              <h3>Snorkeling, Island Hopping &amp; Transfers</h3>
               <p class="pricing-subtitle">Perfect for Families &amp; Non-Divers</p>
             </div>
             <ul class="pricing-list">
-              <li><span class="pricing-item-name">Snorkeling Tour (5 sites)</span><span class="pricing-item-price">from ₱1,500</span></li>
-              <li><span class="pricing-item-name">Island Hopping Tour</span><span class="pricing-item-price">from ₱1,500</span></li>
-              <li><span class="pricing-item-name">Airport Transfer (Cebu–Malapascua)</span><span class="pricing-item-price">ask for price</span></li>
+              <li><span class="pricing-item-name">Snorkeling Tour (5 sites, private, max 2 people)</span><span class="pricing-item-price">₱1,500</span></li>
+              <li><span class="pricing-item-name">Snorkeling — each extra person</span><span class="pricing-item-price">₱500</span></li>
+              <li><span class="pricing-item-name">Kalanggaman Island Hopping</span><span class="pricing-item-price">₱2,500 / person</span></li>
+              <li><span class="pricing-item-name">Private Boat (max 6) / (max 10)</span><span class="pricing-item-price">₱2,500 / ₱3,500</span></li>
+              <li><span class="pricing-item-name">Car Cebu City ⇄ Maya (max 3)</span><span class="pricing-item-price">₱4,000</span></li>
+              <li><span class="pricing-item-name">Van Cebu City ⇄ Maya (max 10)</span><span class="pricing-item-price">₱5,000</span></li>
             </ul>
-            <p class="pricing-includes">✓ Mask &amp; fins &nbsp;·&nbsp; ✓ Life jacket &nbsp;·&nbsp; ✓ Boat &nbsp;·&nbsp; ✓ Marine fee</p>
+            <p class="pricing-includes">✓ Life jacket &nbsp;·&nbsp; ✗ Mask &amp; fins (rent ₱300) &nbsp;·&nbsp; ✗ Marine fee (₱50–100) &nbsp;·&nbsp; Kalanggaman entrance fee included</p>
           </div>
 
           
-          <div class="pricing-card">
+          <div class="pricing-card pricing-card--wide">
             <div class="pricing-card-header">
               <span class="pricing-emoji" aria-hidden="true">💅</span>
               <h3>Nail &amp; Beauty — Freycious Care</h3>
-              <p class="pricing-subtitle">Professional Gel Services in Malapascua</p>
+              <p class="pricing-subtitle">Nails · Massage · Hair · Lashes · Make up</p>
             </div>
             <ul class="pricing-list">
-              <li><span class="pricing-item-name">Gel Manicure</span><span class="pricing-item-price">from ₱350</span></li>
-              <li><span class="pricing-item-name">Gel Pedicure</span><span class="pricing-item-price">from ₱400</span></li>
-              <li><span class="pricing-item-name">Soft Gel Extension</span><span class="pricing-item-price">from ₱600</span></li>
-              <li><span class="pricing-item-name">Long Soft Gel Extension</span><span class="pricing-item-price">from ₱800</span></li>
-              <li><span class="pricing-item-name">Gel Removal</span><span class="pricing-item-price">₱80</span></li>
-              <li><span class="pricing-item-name">Extension Removal</span><span class="pricing-item-price">₱150</span></li>
-              <li><span class="pricing-item-name">Nail Art</span><span class="pricing-item-price">₱20 / nail</span></li>
-              <li><span class="pricing-item-name">Cat Eye</span><span class="pricing-item-price">₱50 / nail</span></li>
-              <li><span class="pricing-item-name">Charms</span><span class="pricing-item-price">₱15 / pc</span></li>
+              <li><span class="pricing-item-name">Manicure / Pedicure Cleaning</span><span class="pricing-item-price">₱400 – ₱600</span></li>
+              <li><span class="pricing-item-name">Gel Polish Manicure</span><span class="pricing-item-price">₱600 – ₱700</span></li>
+              <li><span class="pricing-item-name">Gel Polish Pedicure</span><span class="pricing-item-price">₱650 – ₱750</span></li>
+              <li><span class="pricing-item-name">Soft Gel Extension Manicure</span><span class="pricing-item-price">₱1,200 – ₱1,500</span></li>
+              <li><span class="pricing-item-name">Soft Gel Extension Pedicure</span><span class="pricing-item-price">₱1,300 – ₱1,600</span></li>
+              <li><span class="pricing-item-name">Gel / Extension Removal</span><span class="pricing-item-price">₱250 – ₱600</span></li>
+              <li><span class="pricing-item-name">Swedish Massage 60 / 90 min</span><span class="pricing-item-price">₱1,500 / ₱2,000</span></li>
+              <li><span class="pricing-item-name">Deep Tissue Massage 60 / 90 min</span><span class="pricing-item-price">₱1,800 / ₱2,500</span></li>
+              <li><span class="pricing-item-name">Aroma Therapy 60 / 90 min</span><span class="pricing-item-price">₱1,800 / ₱2,500</span></li>
+              <li><span class="pricing-item-name">Head, Shoulder &amp; Back (30 min)</span><span class="pricing-item-price">₱900</span></li>
+              <li><span class="pricing-item-name">Foot Reflexology (45 min)</span><span class="pricing-item-price">₱1,100</span></li>
+              <li><span class="pricing-item-name">Hair Rebond &amp; Keratin</span><span class="pricing-item-price">₱3,800 – ₱6,500</span></li>
+              <li><span class="pricing-item-name">Hair Treatments (Fairy Dust)</span><span class="pricing-item-price">₱1,500 – ₱4,500</span></li>
+              <li><span class="pricing-item-name">Daily / Event Makeup</span><span class="pricing-item-price">₱800 – ₱3,000</span></li>
+              <li><span class="pricing-item-name">Wedding Makeup</span><span class="pricing-item-price">₱4,500 – ₱6,000</span></li>
+              <li><span class="pricing-item-name">Classic / Volume Lashes</span><span class="pricing-item-price">₱2,000 – ₱3,500</span></li>
             </ul>
+            <p class="pricing-includes">Final price depends on hair length, nail design and extras. Tap Freycious Care under Services to see the full price lists.</p>
           </div>
 
         </div>
 
         <div class="pricing-note">
           <p>💬 <strong>Custom packages available</strong> — combine a morning thresher shark dive, afternoon island hop, and evening nail service into one perfect Malapascua day. Message on WhatsApp for your personalized quote!</p>
-          <p style="margin-top:10px;">⚠️ <strong>Booking policy:</strong> No-shows are not eligible for a refund. Please inform us in advance to cancel or reschedule. Down payments are non-refundable. Guests are responsible for the full replacement cost of any lost or damaged equipment.</p>
+          <p style="margin-top:10px;">⚠️ <strong>Booking policy:</strong> Dives, courses, tours and beauty services need a ₱500 reservation fee, deducted from your total and non-refundable if you cancel. Private transfers are paid in full to reserve; cancel at least 72 hours before for a refund. No-shows are not eligible for a refund. Guests are responsible for the full replacement cost of any lost or damaged equipment.</p>
         </div>
 
         <a href="https://wa.me/639916436458" class="cta-button" rel="noopener noreferrer">
@@ -823,7 +877,7 @@
           <div class="why-card">
             <span class="why-icon" aria-hidden="true">💰</span>
             <h3>Honest, Transparent Pricing</h3>
-            <p>No hidden fees or tourist mark-ups. From ₱1,500 for snorkeling to ₱6,000 for full scuba packages — everything is priced fairly for the best value in Malapascua.</p>
+            <p>No hidden fees or tourist mark-ups. From ₱1,500 for snorkeling to ₱6,000 for 3-dive scuba packages — everything is priced fairly for the best value in Malapascua.</p>
           </div>
           <div class="why-card">
             <span class="why-icon" aria-hidden="true">🌊</span>
@@ -995,7 +1049,7 @@
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 10 13 14 9"/></svg>
             </button></dt>
             <dd id="faq-3" class="faq-answer" hidden>
-              <p>Thresher shark dives at Kimud Shoal require a minimum SSI or PADI Advanced Open Water certification due to the 18–30m depth. For most other dive sites around Malapascua (Gato Island, Lighthouse Reef, Chocolate Island), an Open Water certification is sufficient. Complete beginners can start with our Discover Scuba Diving (DSD) program — no certification required.</p>
+              <p>Thresher shark dives at Kimud Shoal are open to Advanced-certified divers because of the depth. Open Water divers can still join with a private guide (+₱1,500) or by doing a deep dive the day before (₱3,000). For most other dive sites around Malapascua (Gato Island, Lighthouse Reef, Chocolate Island), an Open Water certification is sufficient. Complete beginners can start with our Discover Scuba Diving (DSD) program — no certification required.</p>
             </dd>
           </div>
           <div class="faq-item">
@@ -1013,7 +1067,7 @@
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 10 13 14 9"/></svg>
             </button></dt>
             <dd id="faq-5" class="faq-answer" hidden>
-              <p>Scuba diving packages start from ₱6,000 per diver, including all equipment (BCD, regulator, wetsuit, tank), certified guide, boat, and marine fees. Snorkeling tours and island hopping both start from ₱1,500. Nail and beauty services start from ₱350. We always provide transparent, all-inclusive pricing — no hidden fees. Message us on WhatsApp for a custom package quote.</p>
+              <p>SSI 3-dive packages start from ₱6,000 (6 dives ₱11,300, 10 dives ₱17,500) and PADI 3-dive packages are ₱6,300. Packages include equipment, dive guide, fuel surcharge, light lunch, coffee, marine fee and environmental fee; a dive computer is not included. Snorkeling starts from ₱1,500 and Kalanggaman island hopping is ₱2,500 per person. Beauty services at Freycious Care start from ₱400. We always provide transparent, all-inclusive pricing — no hidden fees. Message us on WhatsApp for a custom package quote.</p>
             </dd>
           </div>
           <div class="faq-item">
@@ -1228,13 +1282,13 @@
           <label for="activity">Activity Interested In</label>
           <select id="activity" name="activity">
             <option value="">Select an activity...</option>
-            <option value="thresher_shark_dive">Thresher Shark Dive — from ₱6,000</option>
-            <option value="fun_diving">Fun Diving — from ₱6,000</option>
-            <option value="discover_scuba">Discover Scuba (Beginner) — ₱3,000</option>
-            <option value="snorkeling">Snorkeling Tour — from ₱1,500</option>
-            <option value="island_hopping">Island Hopping — from ₱1,500</option>
-            <option value="kalanggaman">Kalanggaman Island Day Trip — ask for price</option>
-            <option value="nails_beauty">Nail &amp; Beauty Services — from ₱350</option>
+            <option value="padi_dive">PADI 3-Dive Package — ₱6,300</option>
+            <option value="ssi_dive">SSI Dive Package — from ₱6,000</option>
+            <option value="course">SSI Dive Course / Certification — from ₱3,000</option>
+            <option value="snorkeling">Snorkeling Tour — ₱1,500</option>
+            <option value="kalanggaman">Kalanggaman Island Hopping — ₱2,500 / person</option>
+            <option value="transfer">Private Transfer</option>
+            <option value="nails_beauty">Freycious Care — Beauty &amp; Wellness</option>
             <option value="custom_package">Custom Multi-Day Package</option>
           </select>
         </div>
@@ -1261,6 +1315,13 @@
     </div>
   </div>
 
+  <div id="svcModal" class="sd-overlay" role="dialog" aria-modal="true" aria-labelledby="sdTitle" aria-hidden="true">
+    <div class="sd-box">
+      <button type="button" class="sd-close" aria-label="Close">✕</button>
+      <div id="sdBody"></div>
+    </div>
+  </div>
+  <div id="fcPriceSource" hidden><h3>Price lists</h3><p class="sd-meta">Tap a price list to enlarge it. Prices are in Philippine pesos.</p><div class="sd-gallery"><figure><a href="freycious-nail-prices.jpg" target="_blank" rel="noopener"><img src="freycious-nail-prices.jpg" alt="Freycious Care nail services price list Malapascua: manicure, pedicure, soft gel extensions, nail extras and removal" loading="lazy" width="540" height="800"></a><p class="sd-meta">Nails</p></figure><figure><a href="freycious-massage-prices.jpg" target="_blank" rel="noopener"><img src="freycious-massage-prices.jpg" alt="Freycious Care massage price list Malapascua: Swedish, deep tissue, aroma therapy and foot reflexology" loading="lazy" width="540" height="800"></a><p class="sd-meta">Massage</p></figure><figure><a href="freycious-hair-prices.jpg" target="_blank" rel="noopener"><img src="freycious-hair-prices.jpg" alt="Freycious Care hair price list Malapascua: keratin, protein rebonding, hair rebond and fairy dust treatments" loading="lazy" width="540" height="800"></a><p class="sd-meta">Hair</p></figure><figure><a href="freycious-makeup-lash-prices.jpg" target="_blank" rel="noopener"><img src="freycious-makeup-lash-prices.jpg" alt="Freycious Care makeup and eyelash extensions price list Malapascua" loading="lazy" width="540" height="800"></a><p class="sd-meta">Make up &amp; lashes</p></figure></div></div>
   <footer class="footer">
     <div class="footer-content">
       <h3>Malapascua Diving Adventures</h3>
@@ -1320,5 +1381,6 @@
     .skip-link{position:absolute;top:-40px;left:16px;padding:8px 16px;background:#ffd166;color:#000;font-weight:700;border-radius:0 0 8px 8px;z-index:9999;transition:top .2s;text-decoration:none;}
     .skip-link:focus{top:0;}
   </style>
+  <script src="services.js" defer></script>
 </body>
 </html>
