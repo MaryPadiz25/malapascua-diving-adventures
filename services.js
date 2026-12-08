@@ -9,7 +9,7 @@
   var EXC = ['Dive computer'];
   var RESERVE_NOTE = '₱500 reservation fee is deducted from your total, but it is non-refundable if you cancel.';
   var THRESHER_RULE = 'Thresher shark dives are open to Advanced-certified divers. Open Water divers need a private guide (+₱1,500) or must do a deep dive the day before the thresher dive (₱3,000).';
-  var ADD_PADI = 'You can add more dives after you reserve. We will contact you to confirm. Extra dives are ₱2,100 each, with a 10% discount when you do more than 10 dives. You can also write how many dives you want in the message note on the booking page.';
+  var ADD_PADI = 'You can add more dives after you reserve. We will contact you to confirm. Extra dives are ₱2,250 each, with a 10% discount when you do more than 10 dives. You can also write how many dives you want in the message note on the booking page.';
   var ADD_SSI = 'You can add more dives after you reserve. We will contact you to confirm. You can also write how many dives you want in the message note on the booking page.';
 
   var SITE = {
@@ -31,9 +31,9 @@
   }
 
   var S = {
-    'padi-gato': dive('PADI · 3 Dives Gato Island', 6300, ['gato'], ADD_PADI),
-    'padi-thresher': dive('PADI · 3 Dives Thresher Shark', 6300, ['thresher'], ADD_PADI),
-    'padi-island': dive('PADI · 3 Dives Around the Island', 6300, ['island'], ADD_PADI),
+    'padi-gato': dive('PADI · 3 Dives Gato Island', 6750, ['gato'], ADD_PADI),
+    'padi-thresher': dive('PADI · 3 Dives Thresher Shark', 6750, ['thresher'], ADD_PADI),
+    'padi-island': dive('PADI · 3 Dives Around the Island', 6750, ['island'], ADD_PADI),
     'ssi3-gato': dive('SSI · 3 Dives Gato Island', 6000, ['gato'], ADD_SSI),
     'ssi3-thresher': dive('SSI · 3 Dives Thresher Shark', 6000, ['thresher'], ADD_SSI),
     'ssi3-island': dive('SSI · 3 Dives Around the Island', 6000, ['island'], ADD_SSI),
@@ -41,10 +41,17 @@
     'ssi6-b': dive('SSI · 6 Dives: 3 Thresher Shark + 3 Around the Island', 11300, ['thresher', 'island'], ADD_SSI),
     'ssi6-c': dive('SSI · 6 Dives: Gato Island + Sunset/Night Dive', 11300, ['gato', 'night'], ADD_SSI),
     'ssi10': dive('SSI · 10 Dives: Gato, Thresher Shark, Around the Island, Sunset/Night or Repeat Sites', 17500, ['gato', 'thresher', 'island', 'night', 'repeat'], ADD_SSI),
-    'course': { kind: 'course', title: 'SSI Dive Course / Certification', price: null, reserve: 500,
+    'course': { kind: 'course', brand: 'SSI', title: 'SSI Dive Course / Certification', price: null, reserve: 500,
       courses: [
         ['Try Scuba (intro experience)', 3000], ['Scuba Refresher', 3000], ['Perfect Buoyancy Course', 3000],
         ['Open Water Diver (3–4 days)', 16999], ['Advanced Adventurer (2–3 days)', 14999], ['Rescue Diver Course', 30000]
+      ] },
+    'padi-course': { kind: 'course', brand: 'PADI', title: 'PADI Dive Course / Certification', price: null, reserve: 500,
+      courses: [
+        ['Discover Scuba Diving', 3400], ['Re Activate (scuba refresher)', 3000], ['Open Water Diver (OWD)', 21000],
+        ['Advanced Open Water (AOW)', 18500], ['Emergency First Response Course (EFR)', 8000], ['Rescue Diver Course', 22500],
+        ['Enriched Air Nitrox Diver', 10000], ['Shark Awareness', 10000], ['Deep', 10000], ['Divemaster (DMT)', 59900],
+        ['Instructor Development Course (IDC)', null]
       ] },
     'snorkel': { kind: 'tour', title: 'Snorkeling Tour in Malapascua', price: 1500, per: 'private tour, max 2 people · ₱500 for each extra person',
       base: 1500, baseMax: 2, extra: 500, reserve: 500 },
@@ -82,10 +89,10 @@
 
   var VIEWS = {
     padi: function () {
-      return '<h2 id="sdTitle">PADI Scuba Diving</h2><p class="sd-lead">3-dive packages, ' + peso(6300) + ' per diver. Choose where to dive.</p>' +
-        choice('3 Dives · Gato Island', peso(6300) + ' · tunnel, white-tip sharks, sea snakes', 0, 'padi-gato') +
-        choice('3 Dives · Thresher Shark', peso(6300) + ' · Advanced certified (see requirement)', 0, 'padi-thresher') +
-        choice('3 Dives · Around the Island', peso(6300) + ' · reefs, macro, mandarin fish', 0, 'padi-island') +
+      return '<h2 id="sdTitle">PADI Scuba Diving</h2><p class="sd-lead">3-dive packages, ' + peso(6750) + ' per diver. Choose where to dive.</p>' +
+        choice('3 Dives · Gato Island', peso(6750) + ' · tunnel, white-tip sharks, sea snakes', 0, 'padi-gato') +
+        choice('3 Dives · Thresher Shark', peso(6750) + ' · Advanced certified (see requirement)', 0, 'padi-thresher') +
+        choice('3 Dives · Around the Island', peso(6750) + ' · reefs, macro, mandarin fish', 0, 'padi-island') +
         '<h3>Included</h3>' + list(INC) + '<h3>Not included</h3>' + list(EXC) +
         '<p class="sd-note sd-warn"><strong>Thresher shark dive requirement:</strong> ' + THRESHER_RULE + '</p><p class="sd-note">' + ADD_PADI + '</p>';
     },
@@ -148,7 +155,7 @@
       if (fc && src) fc.innerHTML = src.innerHTML;
     }
     function open(name) {
-      if (name === 'course') { location.href = 'booking.html?s=course'; return; }
+      if (S[name] && S[name].kind === 'course') { location.href = 'booking.html?s=' + name; return; }
       last = document.activeElement; show(name); modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden'; closeBtn.focus();
     }
