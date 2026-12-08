@@ -59,7 +59,7 @@
 @media(max-width:480px){.sd-gallery{grid-template-columns:1fr}}
 
 @media(min-width:640px){.services-grid>.service-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 10px)}}
-@media(min-width:700px){.pricing-card--wide{grid-column:span 2}.pricing-grid .pricing-card--wide .pricing-list{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;grid-auto-flow:row}}
+@media(min-width:700px){.pricing-card--wide{grid-column:span 2}.pricing-card--full{grid-column:1/-1}.pricing-grid .pricing-card--wide .pricing-list,.pricing-grid .pricing-card--full .pricing-list{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;grid-auto-flow:row}}
 
 .sd-gallery figure{margin:0}
 .sd-gallery a{display:block}
