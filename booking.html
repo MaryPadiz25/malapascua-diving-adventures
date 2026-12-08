@@ -116,10 +116,10 @@
       hint = 'Want more dives? Write how many dives you would like to reserve and we will contact you to confirm.';
       if (svc.thresher) rules += '<p><strong>Thresher shark requirement:</strong> ' + M.THRESHER_RULE + '</p>';
     } else if (kind === 'course') {
-      html += field('course', 'Which SSI course? *', select('course', svc.courses.map(function (c) { return c[0] + ' — ' + peso(c[1]); }), 'Select your SSI course'), 'All courses are SSI. When doing a course, please specify which one.');
+      html += field('course', 'Which ' + svc.brand + ' course? *', select('course', svc.courses.map(function (c) { return c[0] + ' — ' + (c[1] ? peso(c[1]) : 'Contact us'); }), 'Select your ' + svc.brand + ' course'), 'All courses are ' + svc.brand + '. When doing a course, please specify which one.');
       html += field('date', 'Date you wish to start *', input('date', 'date', 'required min="' + minDate + '"'));
       html += '<div class="row"><div>' + field('level', 'Current certification level *', select('level', LEVELS)) + '</div><div>' + field('lastdive', 'Date of last dive (if any)', input('lastdive', 'date', 'max="' + minDate + '"')) + '</div></div>';
-      hint = 'All courses are SSI. When doing a course, please specify which one.';
+      hint = 'All courses are ' + svc.brand + '. When doing a course, please specify which one.';
     } else if (kind === 'tour') {
       html += field('date', 'Date you wish to go *', input('date', 'date', 'required min="' + minDate + '"'));
       html += field('qty', 'Number of people *', input('qty', 'number', 'min="1" max="30" value="' + (svc.baseMax || 1) + '" required'));
