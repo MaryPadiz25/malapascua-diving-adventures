@@ -6,6 +6,7 @@
   var peso = function (n) { return '₱' + n.toLocaleString('en-US'); };
 
   var INC = ['Equipment', 'Dive guide', 'Fuel surcharge', 'Light lunch', 'Coffee', 'Marine fee', 'Environmental fee'];
+  var INC_PADI = ['Equipment', 'Dive guide', 'Fuel surcharge', 'Breakfast', 'Big lunch', 'Coffee', 'Marine fee', 'Environmental fee'];
   var EXC = ['Dive computer'];
   var RESERVE_NOTE = '₱500 reservation fee is deducted from your total, but it is non-refundable if you cancel.';
   var THRESHER_RULE = 'Thresher shark dives are open to Advanced-certified divers. Open Water divers need a private guide (+₱1,500) or must do a deep dive the day before the thresher dive (₱3,000).';
@@ -27,7 +28,7 @@
 
   function dive(title, price, sites, extra) {
     var thr = sites.indexOf('thresher') > -1;
-    return { kind: 'dive', title: title, price: price, sites: sites, thresher: thr, add: extra, reserve: 500 };
+    return { kind: 'dive', title: title, price: price, sites: sites, thresher: thr, add: extra, reserve: 500, inc: title.indexOf('PADI') === 0 ? INC_PADI : INC };
   }
 
   var S = {
@@ -80,7 +81,7 @@
     s.sites.forEach(function (k) {
       h += '<div class="sd-site"><h3>' + SITE[k].name + '</h3><p class="sd-meta">' + SITE[k].facts + '</p><p>' + SITE[k].see + '</p></div>';
     });
-    h += '<h3>Included</h3>' + list(INC) + '<h3>Not included</h3>' + list(EXC);
+    h += '<h3>Included</h3>' + list(s.inc) + '<h3>Not included</h3>' + list(EXC);
     if (s.thresher) h += '<p class="sd-note sd-warn"><strong>Thresher shark dive requirement:</strong> ' + THRESHER_RULE + '</p>';
     h += '<p class="sd-note">' + s.add + '</p>';
     h += '<p class="sd-note">' + RESERVE_NOTE + '</p>' + cta(key);
@@ -93,7 +94,7 @@
         choice('3 Dives · Gato Island', peso(6750) + ' · tunnel, white-tip sharks, sea snakes', 0, 'padi-gato') +
         choice('3 Dives · Thresher Shark', peso(6750) + ' · Advanced certified (see requirement)', 0, 'padi-thresher') +
         choice('3 Dives · Around the Island', peso(6750) + ' · reefs, macro, mandarin fish', 0, 'padi-island') +
-        '<h3>Included</h3>' + list(INC) + '<h3>Not included</h3>' + list(EXC) +
+        '<h3>Included</h3>' + list(INC_PADI) + '<h3>Not included</h3>' + list(EXC) +
         '<p class="sd-note sd-warn"><strong>Thresher shark dive requirement:</strong> ' + THRESHER_RULE + '</p><p class="sd-note">' + ADD_PADI + '</p>';
     },
     ssi: function () {
