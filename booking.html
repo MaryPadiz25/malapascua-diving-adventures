@@ -159,7 +159,7 @@
       ? 'The amount listed for this service is collected right away to reserve the booking. Cancel at least 72 hours before and you will be refunded. No refund if you cancel less than 72 hours before the booking.'
       : M.RESERVE_NOTE;
     rules += '<p>' + policy + '</p>';
-    if (kind === 'dive') rules += '<p>Included: ' + M.INC.join(', ') + '. Not included: ' + M.EXC.join(', ') + '.</p>';
+    if (kind === 'dive') rules += '<p>Included: ' + (svc.inc || M.INC).join(', ') + '. Not included: ' + M.EXC.join(', ') + '.</p>';
     $('rules').innerHTML = rules;
     $('payRule').textContent = policy;
     renderSummary();
